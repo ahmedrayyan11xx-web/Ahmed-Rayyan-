@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدير المهام | Ahmed Rayyan</title><style>
+:root{--bg:#090b12;--panel:#141927;--panel2:#1b2233;--text:#f4f6ff;--muted:#a5aec2;--line:#ffffff18;--a:#8b5cf6;--b:#22d3ee}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#24204a 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,'Segoe UI',sans-serif;min-height:100vh;padding:24px}
+.wrap{max-width:850px;margin:30px auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.brand{font-weight:800;letter-spacing:.5px}.brand span{color:var(--b)}a{color:var(--b);text-decoration:none}.back{border:1px solid var(--line);padding:9px 13px;border-radius:10px;font-size:13px}
+h1{font-size:clamp(27px,5vw,42px);margin:0 0 8px}.sub{color:var(--muted);margin:0 0 25px;line-height:1.8}
+.panel{background:linear-gradient(145deg,#171e2e,#101521);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 60px #0005}
+input,select,button{font:inherit}input,select{min-width:0;width:100%;background:#0c111d;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;outline:none}input:focus,select:focus{border-color:var(--b)}
+button{border:0;border-radius:10px;padding:11px 16px;background:linear-gradient(110deg,var(--a),#087eaa);color:white;font-weight:700;cursor:pointer;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.12)}button.secondary{background:#ffffff12;border:1px solid var(--line)}button.danger{background:#9f3451}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.row{display:flex;gap:10px;align-items:center}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}.stat{padding:14px;background:#ffffff08;border:1px solid var(--line);border-radius:12px}.stat b{display:block;font-size:22px;margin-top:3px}
+@media(max-width:600px){body{padding:15px}.wrap{margin:12px auto}.panel{padding:16px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}}
+</style></head>
+<body><main class="wrap"><header class="top"><div class="brand">AHMED RAYYAN<span>.</span></div><a class="back" href="../index.html#projects">← العودة إلى معرض الأعمال</a></header>
+<h1>مدير المهام</h1><p class="sub">نظّم يومك: أضف المهام، علّم ما أنجزته، واحفظ قائمتك تلقائياً على جهازك.</p>
+<section class="panel">
+ <form id="taskForm" class="row"><input id="taskInput" placeholder="اكتب مهمة جديدة..." required maxlength="90"><button>إضافة</button></form>
+ <div class="row" style="justify-content:space-between;margin:18px 0"><span class="muted" id="count">0 مهام</span><button class="secondary" id="clearDone" type="button">حذف المكتمل</button></div>
+ <div id="tasks" style="display:grid;gap:9px"></div><p id="empty" class="muted" style="text-align:center;padding:25px">لا توجد مهام بعد. أضف أول مهمة!</p>
+</section></main><script>
+const form=document.getElementById('taskForm'),input=document.getElementById('taskInput'),list=document.getElementById('tasks');
+let tasks=JSON.parse(localStorage.getItem('ar_tasks')||'[]');
+function save(){localStorage.setItem('ar_tasks',JSON.stringify(tasks));draw()}
+function draw(){
+ list.innerHTML='';document.getElementById('empty').style.display=tasks.length?'none':'block';
+ document.getElementById('count').textContent=`${tasks.length} مهام · ${tasks.filter(t=>t.done).length} مكتملة`;
+ tasks.forEach(t=>{
+  const row=document.createElement('div');row.className='task'+(t.done?' done':'');
+  const check=document.createElement('input');check.type='checkbox';check.checked=t.done;check.setAttribute('aria-label','تحديد كمكتملة');check.onchange=()=>{t.done=check.checked;save()};
+  const label=document.createElement('span');label.textContent=t.text;
+  const del=document.createElement('button');del.className='danger';del.textContent='حذف';del.onclick=()=>{tasks=tasks.filter(x=>x.id!==t.id);save()};
+  row.append(check,label,del);list.append(row);
+ });
+}
+form.onsubmit=e=>{e.preventDefault();const text=input.value.trim();if(!text)return;tasks.unshift({id:Date.now(),text,done:false});input.value='';save()};
+document.getElementById('clearDone').onclick=()=>{tasks=tasks.filter(t=>!t.done);save()};
+draw();
+</script></body></html>

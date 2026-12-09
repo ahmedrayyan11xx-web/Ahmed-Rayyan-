@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="الموقع الشخصي لأحمد ريان - مطور برمجيات مهتم ببناء تجارب رقمية مميزة.">
+  <title>Ahmed Rayyan | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+
+  <header class="site-header">
+    <a class="logo" href="#home" aria-label="العودة إلى البداية">AR<span>.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">الرئيسية</a>
+      <a href="#about">من أنا</a>
+      <a href="#skills">مهاراتي</a>
+      <a href="#projects">مشاريعي</a>
+      <a href="#certificates">التعلم</a>
+      <a href="#contact">تواصل معي</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-content reveal">
+        <p class="eyebrow"><span class="status-dot"></span> مرحباً بك في موقعي الشخصي</p>
+        <h1>أنا <span class="gradient-text">أحمد ريان</span></h1>
+        <h2>مطور برمجيات <span class="typing-cursor">|</span></h2>
+        <p class="hero-description">
+          أتعلم وأطوّر وأحوّل الأفكار إلى مشاريع رقمية باستخدام البرمجة.
+          استكشف مهاراتي ومشاريعي وتعرّف على رحلتي في عالم التكنولوجيا.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">استكشف مشاريعي <span>↙</span></a>
+          <a class="button button-ghost" href="#about">اعرف المزيد</a>
+        </div>
+      </div>
+      <div class="hero-card reveal" aria-label="بطاقة تعريف">
+        <div class="card-top"><span></span><span></span><span></span><small>developer.profile</small></div>
+        <div class="code-window">
+          <p><span class="code-purple">const</span> developer = {</p>
+          <p class="indent">name: <span class="code-green">'Ahmed Rayyan'</span>,</p>
+          <p class="indent">role: <span class="code-green">'Software Developer'</span>,</p>
+          <p class="indent">skills: [</p>
+          <p class="indent double"><span class="code-yellow">'Python'</span>, <span class="code-yellow">'JavaScript'</span>,</p>
+          <p class="indent double"><span class="code-yellow">'HTML'</span>, <span class="code-yellow">'CSS'</span></p>
+          <p class="indent">]</p>
+          <p>};</p>
+          <div class="code-line"><span></span><span></span><span></span></div>
+          <p class="code-comment">// Turning ideas into code.</p>
+        </div>
+        <div class="floating-chip chip-one">✦ Clean Code</div>
+        <div class="floating-chip chip-two">{"</>"} Web Development</div>
+      </div>
+      <a class="scroll-cue" href="#about">اكتشف المزيد <span>↓</span></a>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="section-heading reveal">
+        <p class="eyebrow">01 / من أنا</p>
+        <h2>نبذة <span class="gradient-text">عني</span></h2>
+      </div>
+      <div class="about-panel reveal">
+        <div class="about-mark">AR<span>.</span></div>
+        <div>
+          <h3>مرحباً، أنا أحمد ريان</h3>
+          <p>
+            مطور برمجيات أمتلك خبرة تمتد إلى 3 سنوات في عالم البرمجة وتطوير البرمجيات،
+            ولدي مهارات في Python وJavaScript وHTML وCSS. أسعى باستمرار إلى تطوير
+            مهاراتي واكتساب خبرات جديدة، وأطمح إلى أن أصبح مطوراً محترفاً أقدم حلولاً
+            تقنية مبتكرة وأحوّل الأفكار إلى مشاريع رقمية مميزة.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-heading reveal">
+        <p class="eyebrow">02 / ما أستخدمه</p>
+        <h2>مهاراتي <span class="gradient-text">التقنية</span></h2>
+        <p class="section-subtitle">مجموعة من التقنيات التي أستخدمها في التعلم وبناء المشاريع.</p>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-card reveal"><div class="skill-icon python-icon">Py</div><h3>Python</h3><p>البرمجة وبناء التطبيقات</p></article>
+        <article class="skill-card reveal"><div class="skill-icon js-icon">JS</div><h3>JavaScript</h3><p>إضافة التفاعل إلى المواقع</p></article>
+        <article class="skill-card reveal"><div class="skill-icon html-icon">5</div><h3>HTML</h3><p>بناء هيكل صفحات الويب</p></article>
+        <article class="skill-card reveal"><div class="skill-icon css-icon">3</div><h3>CSS</h3><p>تنسيق وتصميم صفحات الويب</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-heading reveal">
+        <p class="eyebrow">03 / أعمالي</p>
+        <h2>مشاريعي <span class="gradient-text">البرمجية</span></h2>
+        <p class="section-subtitle">نماذج من المجالات التي عملت عليها. يمكن إضافة روابط وصور المشاريع لاحقاً.</p>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div class="project-visual web-visual"><span class="visual-window"><i></i><i></i><i></i><b>CALCULATOR</b><em>Fast · Simple · Useful</em></span></div>
+          <div class="project-info"><span class="project-number">PROJECT 01</span><h3>آلة حاسبة احترافية</h3><p>آلة حاسبة تفاعلية للعمليات الحسابية الأساسية مع دعم لوحة المفاتيح.</p><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="project-link" href="projects/calculator.html">جرّب المشروع ↗</a></div>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-visual python-visual"><span class="python-symbol">✓</span><span class="terminal-lines"><i></i><i></i><i></i><i></i></span></div>
+          <div class="project-info"><span class="project-number">PROJECT 02</span><h3>مدير المهام</h3><p>أضف مهامك وحدد ما أنجزته، وستُحفظ قائمتك تلقائياً على جهازك.</p><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="project-link" href="projects/tasks.html">جرّب المشروع ↗</a></div>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-visual web-visual"><span class="visual-window"><i></i><i></i><i></i><b>WEATHER APP</b><em>Live Weather Data</em></span></div>
+          <div class="project-info"><span class="project-number">PROJECT 03</span><h3>تطبيق الطقس</h3><p>ابحث عن مدينة واعرف الطقس الحالي باستخدام بيانات مباشرة عبر الإنترنت.</p><div class="tag-list"><span>JavaScript</span><span>API</span></div><a class="project-link" href="projects/weather.html">جرّب المشروع ↗</a></div>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-visual python-visual"><span class="python-symbol">▤</span><span class="terminal-lines"><i></i><i></i><i></i><i></i></span></div>
+          <div class="project-info"><span class="project-number">PROJECT 04</span><h3>إدارة المنتجات والمخزون</h3><p>أضف المنتجات والأسعار والكميات واحسب قيمة المخزون بشكل تلقائي.</p><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="project-link" href="projects/inventory.html">جرّب المشروع ↗</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="certificates">
+      <div class="section-heading reveal">
+        <p class="eyebrow">04 / التطور المستمر</p>
+        <h2>التعلم <span class="gradient-text">والتطوير</span></h2>
+      </div>
+      <div class="learning-panel reveal">
+        <div class="learning-icon">✦</div>
+        <div><h3>التعلم الذاتي</h3><p>أطوّر معرفتي من خلال التعلم الذاتي والتطبيق العملي وإنشاء المشاريع البرمجية. أؤمن أن الاستمرار في التعلم جزء أساسي من رحلة أي مطور.</p></div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="contact-box reveal">
+        <p class="eyebrow">05 / لنتواصل</p>
+        <h2>هل لديك فكرة <span class="gradient-text">لمشروع؟</span></h2>
+        <p>يمكنك متابعتي والتواصل معي عبر منصات التواصل التالية.</p>
+        <div class="social-links" aria-label="روابط التواصل الاجتماعي">
+          <a href="https://x.com/bnbgfz" target="_blank" rel="noopener noreferrer">X (Twitter) <span>↗</span></a>
+          <a href="https://www.facebook.com/share/1C9A9igJ57/" target="_blank" rel="noopener noreferrer">Facebook <span>↗</span></a>
+          <a href="https://www.instagram.com/codex11x?rpxt=MTJ4NG9uZTJ0NzY=" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a>
+          <a href="https://tiktok.com/@codex11x" target="_blank" rel="noopener noreferrer">TikTok <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="logo" href="#home">AR<span>.</span></a><p>© <span id="year"></span> Ahmed Rayyan. جميع الحقوق محفوظة.</p><a href="#home" class="back-top">العودة للأعلى ↑</a></footer>
+</body>
+</html>

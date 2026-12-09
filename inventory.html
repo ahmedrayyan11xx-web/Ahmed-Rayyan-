@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظام إدارة المنتجات | Ahmed Rayyan</title><style>
+:root{--bg:#090b12;--panel:#141927;--panel2:#1b2233;--text:#f4f6ff;--muted:#a5aec2;--line:#ffffff18;--a:#8b5cf6;--b:#22d3ee}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#24204a 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,'Segoe UI',sans-serif;min-height:100vh;padding:24px}
+.wrap{max-width:850px;margin:30px auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.brand{font-weight:800;letter-spacing:.5px}.brand span{color:var(--b)}a{color:var(--b);text-decoration:none}.back{border:1px solid var(--line);padding:9px 13px;border-radius:10px;font-size:13px}
+h1{font-size:clamp(27px,5vw,42px);margin:0 0 8px}.sub{color:var(--muted);margin:0 0 25px;line-height:1.8}
+.panel{background:linear-gradient(145deg,#171e2e,#101521);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 60px #0005}
+input,select,button{font:inherit}input,select{min-width:0;width:100%;background:#0c111d;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;outline:none}input:focus,select:focus{border-color:var(--b)}
+button{border:0;border-radius:10px;padding:11px 16px;background:linear-gradient(110deg,var(--a),#087eaa);color:white;font-weight:700;cursor:pointer;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.12)}button.secondary{background:#ffffff12;border:1px solid var(--line)}button.danger{background:#9f3451}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.row{display:flex;gap:10px;align-items:center}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}.stat{padding:14px;background:#ffffff08;border:1px solid var(--line);border-radius:12px}.stat b{display:block;font-size:22px;margin-top:3px}
+@media(max-width:600px){body{padding:15px}.wrap{margin:12px auto}.panel{padding:16px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}}
+th,td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:right;font-size:13px}td button{padding:6px 9px;font-size:12px}.money{direction:ltr;display:inline-block}</style></head>
+<body><main class="wrap"><header class="top"><div class="brand">AHMED RAYYAN<span>.</span></div><a class="back" href="../index.html#projects">← العودة إلى معرض الأعمال</a></header>
+<h1>نظام إدارة المنتجات</h1><p class="sub">أضف المنتجات والأسعار والكميات، وتابع قيمة مخزونك تلقائياً.</p>
+<section class="panel">
+ <form id="productForm" class="grid">
+  <input id="name" placeholder="اسم المنتج" required maxlength="60">
+  <input id="price" type="number" min="0" step=".01" placeholder="السعر" required>
+  <input id="qty" type="number" min="0" step="1" placeholder="الكمية" required>
+  <button>إضافة المنتج</button>
+ </form>
+ <div class="grid" style="margin:18px 0"><div class="stat">عدد المنتجات<b id="itemsCount">0</b></div><div class="stat">قيمة المخزون<b id="totalValue">0</b></div></div>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:480px"><thead><tr style="color:#a5aec2;text-align:right"><th>المنتج</th><th>السعر</th><th>الكمية</th><th>الإجمالي</th><th>إجراء</th></tr></thead><tbody id="products"></tbody></table></div>
+ <p id="emptyInventory" class="muted" style="text-align:center;padding:20px">لم تتم إضافة منتجات بعد.</p>
+ <p class="small" style="margin-top:15px">البيانات محفوظة محلياً في هذا المتصفح.</p>
+</section></main><script>
+let products=JSON.parse(localStorage.getItem('ar_inventory')||'[]');
+const form=document.getElementById('productForm'),body=document.getElementById('products');
+const money=n=>new Intl.NumberFormat('ar-EG',{maximumFractionDigits:2}).format(n)+' ج.م';
+function draw(){
+ body.innerHTML='';document.getElementById('emptyInventory').style.display=products.length?'none':'block';
+ document.getElementById('itemsCount').textContent=products.length;
+ document.getElementById('totalValue').textContent=money(products.reduce((s,p)=>s+p.price*p.qty,0));
+ products.forEach(p=>{
+  const tr=document.createElement('tr');
+  [p.name,money(p.price),p.qty,money(p.price*p.qty)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});
+  const td=document.createElement('td'),del=document.createElement('button');del.className='danger';del.textContent='حذف';del.onclick=()=>{products=products.filter(x=>x.id!==p.id);save()};td.append(del);tr.append(td);body.append(tr);
+ });
+}
+function save(){localStorage.setItem('ar_inventory',JSON.stringify(products));draw()}
+form.onsubmit=e=>{e.preventDefault();const name=document.getElementById('name').value.trim(),price=Number(document.getElementById('price').value),qty=Number(document.getElementById('qty').value);if(!name||price<0||qty<0)return;products.push({id:Date.now(),name,price,qty});form.reset();save()};
+draw();
+</script></body></html>
